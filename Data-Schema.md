@@ -4,24 +4,36 @@ The proposed documents in the mongodb database are:
 3. Review
 4. Notification
 5. Chat
+6. Message
 
 The proposed schemas for each of the above documents are as follows:
 
 ### User
 ```
 {
-    name: String,
+    firstName: String,
+    lastName: String,
+    username: String,
     password: String,
     email: String,
+    description: String,
+    folCategory: [
+    	{
+	    type: String
+	}
+    ],
+    isBanned: Boolean,
+    banExpires: Date,
+    isAdmin: Boolean,
     contact_number: String,
     entry_number: String,
     hostel: String,
     avatar: String,
-    chats: [
-        {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'Chat'
-        }
+    chatPersons: [
+    	{
+	    username: String,
+	    _id: String
+	}
     ],
     notifs: [
         {
@@ -50,12 +62,6 @@ The proposed schemas for each of the above documents are as follows:
          type: mongoose.Schema.Types.ObjectId,
          ref: 'User'
     },
-    chats: [
-        {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'Chat',
-        }
-    ],
     category: {
         type: String,
         enum: ["GENERAL","COOLER","LAPTOP","CYCLE","MATTRESS",],
@@ -109,13 +115,13 @@ The proposed schemas for each of the above documents are as follows:
     },
     text: String,
     author: {
-        type:  mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        username: String,
+	_id: String
     },
     // user associated with the review
     user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        username: String,
+	_id: String
     },
     isReported:{
         type:Boolean,
@@ -131,15 +137,13 @@ The proposed schemas for each of the above documents are as follows:
 ### Notification
 ```
 {
-    targetUser: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
-    },
+    target: String,
     message: String,
     isRead: {
         type: Boolean,
         default: false
-    }
+    },
+    isItem: Boolean
 }
 ```
 
@@ -147,20 +151,37 @@ The proposed schemas for each of the above documents are as follows:
 ```
 {
     user1: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        username: String,
+	_id: String
     }
     user2: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        username: String,
+	_id: String
     }
     item: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Item"
+        title: String,
+	_id: String
     }
     messages: [
-         type: String
-    ]
+         type: mongoose.Schema.Types.ObjectId,
+	 ref: 'Message'
+    ],
+    active: Boolean
+}
+```
+
+### Message
+```
+{
+    from: {
+    	username: String,
+	_id: String
+    },
+    to: {
+    	username: String,
+	_id: String
+    },
+    message: String
 }
 ```
 
